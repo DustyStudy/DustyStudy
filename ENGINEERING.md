@@ -18,17 +18,18 @@ mode without editing remediation code. Dedicated member-account roles limit
 where a playbook can act. The circuit breaker gives the operator a single
 way to stop new actions during an incident.
 
-[Pipeline and live playbook evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/ff52fb396a076e894835d376ad2ecf95e68b5585/docs/PROOF.md)
-covers six playbooks, approval denial, timeout and cross-account execution.
-These are historical results for that revision, not proof of every later change.
+[Pipeline and live playbook evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md)
+covers eight runs, including six playbooks, approval denial, timeout, delivery
+recovery and cross-account execution. The
+[case study](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md)
+follows one finding through a failed approval delivery to exported evidence.
+These results apply to the revision each run names, not to every later change.
 
 ## What the live runs establish
 
-| System | Recorded result | Scope of the run |
-|---|---|---|
-| [Terraform controls](https://github.com/DustyStudy/fedramp-terraform-library/blob/a930ed3042eed2a1c96699e5a481fff8a401274e/docs/LIVE-PROOF.md) | Thirteen modules deployed and probed in a four-account organization, including database, registry and web ACL data paths | The report identifies the exercised modules; it does not establish an authorization or prove every module |
-| [Remediation](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/ff52fb396a076e894835d376ad2ecf95e68b5585/docs/PROOF.md) | Six playbooks changed real resources across the recorded runs; denial and timeout prevented changes | Sandbox verification, not a production availability or throughput claim |
-| [Evidence collection](https://github.com/DustyStudy/grc-evidence-automation/blob/9237efad37af3a77ccc96344aaccceea942e7b57/docs/live-deployment-verification.md) | Thirteen AWS collectors produced records plus a manifest; S3/KMS delivery and downloaded evidence verification were exercised | Same-account run; cross-account assumption, GCP, vendor ingestion and unattended scheduling were outside that run |
+The [verification table](README.md#what-has-been-verified) lists, for each
+system, the revision tested, what ran in AWS, what only CI covers and what is
+still open.
 
 The collector and remediation exporter share related evidence formats. Each
 report covers its own system; an end-to-end run across every project,
@@ -52,7 +53,13 @@ while allowing low-quota accounts to run the same module.
 makes account count, region count, scan frequency and report retention explicit.
 Those assumptions matter more than an unconditional low-cost claim.
 
-For the orchestration and evidence projects, the next measurements to record
-are end-to-end latency, collection duration, throttling behavior and observed
-cost at stated account and resource counts, so performance claims stay tied to
-measured runs.
+The orchestrator's
+[operating numbers](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md#operating-numbers)
+record latency for one finding. In a
+[500-finding burst](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md#run-7-2026-11-24-a-finding-burst-through-lambda-throttling),
+Lambda throttled 2,155 invocations at a concurrency limit of 10, and all 500
+executions succeeded within 82 seconds of the first import. Those findings were
+dry run: the burst shows that none were lost, not that 500 remediations ran.
+
+Still to record: observed cost for the orchestrator, and collection duration
+and cost for the evidence collector, at stated account and resource counts.
