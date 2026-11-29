@@ -8,9 +8,20 @@ I test rendered policies in CI and run selected controls in a four-account AWS o
 
 ## Start here
 
+- [**aws-remediation-orchestrator**](https://github.com/DustyStudy/aws-remediation-orchestrator): responds to Security Hub findings through policy, blast-radius limits and a human approval gate. [Case study: one finding from detection, through a failed approval delivery, to exported evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md).
 - [**aws-org-guardrails**](https://github.com/DustyStudy/aws-org-guardrails): applies organization-wide policies for IAM, logging, and AI workloads. [See the operations allowed and denied in a live sandbox OU](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md).
-- [**aws-remediation-orchestrator**](https://github.com/DustyStudy/aws-remediation-orchestrator): responds to Security Hub findings through policy, blast-radius limits and a human approval gate. [Follow a finding from detection to evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md).
 - [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): prompt-injection fuzzer, tool-call sandbox with taint tracking, output validation and a tamper-evident audit log for LLM agents. [Llama 3.1 8B evaluation, v0.12.0 release candidate](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results): 177 of 498 cases succeeded against the model alone (35.5%), and 2 of 497 succeeded with the toolkit enabled (0.4%).
+
+## What has been verified
+
+Each live result applies only to the revision it ran on. All runs used my own AWS organization in the commercial partition; none covers GovCloud or production use.
+
+| System | Revision tested live | What ran in AWS | CI only | Still open |
+|---|---|---|---|---|
+| [Remediation orchestrator](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md) | [`f2ac7c0`](https://github.com/DustyStudy/aws-remediation-orchestrator/commit/f2ac7c0001b7b985d01ef52d0712773537d100f3) (case study); 2.0.0, 2.0.1 and 2.1.0 (runs 6 to 8) | Approval recovery, playbooks in member accounts, execution time limit, and a 500-finding burst under Lambda throttling (dry run, no playbooks) | The 2.1.1 ledger entry for timed-out executions | Narrowly scoped approver, batches delivered by Security Hub, cost |
+| [Organization guardrails](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md) | v0.2.1 (run 1); runs 2 and 3 name no release | 62 policy probes across three runs, plus Identity Center checks | Unreleased changes since v0.3.0, including the opt-in backup-destruction SCP | Account root user, Bedrock API keys, customer managed policies in Identity Center |
+| [FedRAMP Terraform library](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md) | v4.1.0 (latest run); earlier runs name no release | 16 of 24 modules deployed and probed, plus the burst detector in the v4.1.0 run | The Moderate and High roots as a whole | Seven modules, mostly organization-level; backup expiry under Vault Lock |
+| [Evidence collector](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md) | A schema 1.0 build from September 2026; no revision named | 13 collectors, S3 delivery with SSE-KMS, `verify` on the delivered evidence | KMS manifest signing, the run hash chain and nine newer collectors | Cross-account collection, GCP, unattended schedule |
 
 ## Threat-informed hardening
 
