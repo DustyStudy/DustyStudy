@@ -29,8 +29,8 @@ The [threat response log](THREAT-RESPONSE.md) maps AWS attack techniques to cont
 
 | Technique | What I shipped |
 |---|---|
-| Backups deleted or made unrecoverable before ransomware ([T1490](https://attack.mitre.org/techniques/T1490/)) | Opt-in AWS Backup Vault Lock and deny-delete vault policy, plus an SCP against backup destruction: [fedramp-terraform-library#94](https://github.com/DustyStudy/fedramp-terraform-library/pull/94), [aws-org-guardrails#54](https://github.com/DustyStudy/aws-org-guardrails/pull/54) |
-| Privilege escalation by passing a more privileged role, or trusting every principal ([T1078.004](https://attack.mitre.org/techniques/T1078/004/)) | Auditor reports `iam:PassRole` on all roles and trust policies that allow any principal or an outside account without `sts:ExternalId`: [grc-evidence-automation#48](https://github.com/DustyStudy/grc-evidence-automation/pull/48) |
+| Backups deleted or made unrecoverable before ransomware ([T1490](https://attack.mitre.org/techniques/T1490/)) | Opt-in AWS Backup Vault Lock and deny-delete vault policy, plus an SCP against backup destruction: [fedramp-terraform-library v4.1.0](https://github.com/DustyStudy/fedramp-terraform-library/releases/tag/v4.1.0), [aws-org-guardrails#54](https://github.com/DustyStudy/aws-org-guardrails/pull/54) |
+| Privilege escalation by passing a more privileged role, or trusting every principal ([T1078.004](https://attack.mitre.org/techniques/T1078/004/)) | Auditor reports `iam:PassRole` on all roles and trust policies that allow any principal or an outside account without `sts:ExternalId`: [grc-evidence-automation v0.2.0](https://github.com/DustyStudy/grc-evidence-automation/releases/tag/v0.2.0) |
 | Long-lived cloud keys, broad IAM actions and cloud credentials stored in workflows ([T1552.001](https://attack.mitre.org/techniques/T1552/001/)) | Lint flags long-lived cloud keys, broad IAM actions and stored cloud credentials in workflows: [claude-code-guardrails v0.8.0](https://github.com/DustyStudy/claude-code-guardrails/releases/tag/v0.8.0) |
 
 ## How the repos fit together
