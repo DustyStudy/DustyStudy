@@ -50,8 +50,11 @@ for name in $repos; do
   gaps=()
 
   # Branch protection: a "Protect main"-style ruleset or classic protection
-  # that requires a pull request. Private repos can't have either on Free.
-  if [ "$private" = true ]; then
+  # that requires a pull request. Skipped only for a private repo whose plan
+  # can't have rules (GitHub Free refuses the rulesets call).
+  rules=true
+  if [ "$private" = true ] && ! ok "$R/rulesets"; then rules=false; fi
+  if [ "$rules" = false ]; then
     :
   elif ok "$R/branches/$branch/protection/required_pull_request_reviews"; then
     ea=$(get false "$R/branches/$branch/protection/enforce_admins" --jq .enabled)
@@ -66,7 +69,7 @@ for name in $repos; do
   # Bypass actors are exempt from a ruleset's rules. Each rule on the branch
   # names its (active) ruleset; the actors are in the ruleset itself. Checked
   # on the classic path too: a repo can have both.
-  if [ "$private" = false ]; then
+  if [ "$rules" = true ]; then
     bypass=$(for id in $(get "" "$R/rules/branches/$branch" --jq '[.[].ruleset_id] | unique | .[]'); do
       get unknown "$R/rulesets/$id" --jq '.bypass_actors | if . == null then "unknown" else length end'
     done)
@@ -176,6 +179,6 @@ if [ "$drift" -gt 0 ]; then
     echo "$private_drift private repo(s) also drift; they are not named here. Run \`SHOW_PRIVATE=1 scripts/baseline-audit.sh\` locally to list them."
     echo
   fi
-  echo "Fix one repo with \`scripts/repo-baseline.sh <repo>\` (try \`DRY_RUN=1\` first). Private repos are not checked for branch rules or secret scanning: GitHub Free doesn't offer them on private repos."
+  echo "Fix one repo with \`scripts/repo-baseline.sh <repo>\` (try \`DRY_RUN=1\` first). Private repos are not checked for secret scanning, and are checked for branch rules only where the plan allows them."
   exit 2
 fi
