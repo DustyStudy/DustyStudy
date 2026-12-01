@@ -106,10 +106,15 @@ checks=$(jq -c -n --argjson a "$checks" '$ARGS.positional + $a | unique' --args 
   echo "warning: no scan checks have passed on $branch, so none are required; re-run after its first green CI run" >&2
 
 # --- Private repos on GitHub Free can't have rulesets or branch protection.
-# Stop cleanly instead of failing on the 403; everything above still applied.
-if [ "$private" = true ] && ! gh api "$R/rulesets" >/dev/null 2>&1; then
-  echo "branch protection: skipped (private repo; needs GitHub Pro)"
-  exit 0
+# Stop cleanly on that "Upgrade to GitHub Pro" 403; everything above still
+# applied. Any other failure is an error, not a plan limit.
+if [ "$private" = true ] && ! rs=$(gh api "$R/rulesets" 2>&1); then
+  if grep -q 'Upgrade to GitHub Pro' <<<"$rs"; then
+    echo "branch protection: skipped (private repo; needs GitHub Pro)"
+    exit 0
+  fi
+  echo "branch protection: not applied, rulesets API failed: $rs" >&2
+  exit 1
 fi
 
 # --- Branch protection. A repo that already uses classic protection keeps

@@ -41,6 +41,7 @@ repos=${REPOS:-$(gh api --paginate "user/repos?affiliation=owner&per_page=100" \
 
 drift=0
 private_drift=0
+plan_skipped=0
 rows=""
 for name in $repos; do
   R=repos/$OWNER/$name
@@ -51,10 +52,20 @@ for name in $repos; do
 
   # Branch protection: a "Protect main"-style ruleset or classic protection
   # that requires a pull request. Skipped only for a private repo whose plan
-  # can't have rules (GitHub Free refuses the rulesets call).
+  # can't have rules: GitHub Free refuses the rulesets call with an "Upgrade
+  # to GitHub Pro" 403. Any other failure (missing token permission, a
+  # transient error) is reported as unverified, not taken as a plan limit.
   rules=true
-  if [ "$private" = true ] && ! ok "$R/rulesets"; then rules=false; fi
-  if [ "$rules" = false ]; then
+  if [ "$private" = true ] && ! rs=$(gh api "$R/rulesets" 2>&1); then
+    if grep -q 'Upgrade to GitHub Pro' <<<"$rs"; then
+      rules=false
+      plan_skipped=$((plan_skipped + 1))
+    else
+      rules=unverified
+      gaps+=("branch rules couldn't be verified (rulesets API: $(grep -o 'HTTP [0-9]*' <<<"$rs" | tail -1 || echo error))")
+    fi
+  fi
+  if [ "$rules" != true ]; then
     :
   elif ok "$R/branches/$branch/protection/required_pull_request_reviews"; then
     ea=$(get false "$R/branches/$branch/protection/enforce_admins" --jq .enabled)
@@ -168,6 +179,10 @@ echo "## Repo baseline audit"
 echo
 echo "Checked $total repos; $drift drift from the baseline."
 echo
+if [ "$plan_skipped" -gt 0 ]; then
+  echo "Branch rules not checked on $plan_skipped private repo(s): their plan doesn't allow rulesets."
+  echo
+fi
 if [ "$drift" -gt 0 ]; then
   if [ -n "$rows" ]; then
     echo "| Repo | Visibility | Gaps |"
