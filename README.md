@@ -70,6 +70,8 @@ flowchart LR
 
 [Design decisions and deployment evidence](ENGINEERING.md): how a finding moves through the system, what the live runs establish, and the cost and operating limits of each.
 
+One finding has been taken from audit to signed evidence ([runbook](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/FINDING-TO-FIX.md)). On 2026-11-30 the read-only trust-policy auditor flagged a GitHub OIDC deploy role that any workflow file on `main` could assume. A router filed it as one issue in the owning private repository, and a replay created nothing, after the live runs exposed a duplicate-filing bug and one other, both fixed in [fedramp-terraform-library #104](https://github.com/DustyStudy/fedramp-terraform-library/pull/104). A Terraform fix pinned the role to its CI workflow and was applied: CI on `main` still gets credentials, and a re-audit rates the role clean. A KMS-signed record from a one-off CLI run of the evidence collector verifies against the pinned key, and it passes only because my own accounts are declared first-party ([grc-evidence-automation #66](https://github.com/DustyStudy/grc-evidence-automation/pull/66)). Not yet shown: approval by a second person (the approval came from my own second GitHub account), the pull-request path, that another workflow file is denied, and a signed record from before the fix.
+
 ## Tools and platforms
 
 **Cloud:** AWS, including GovCloud<br>
