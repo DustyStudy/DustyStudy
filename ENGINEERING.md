@@ -32,8 +32,11 @@ system, the revision tested, what ran in AWS, what only CI covers and what is
 still open.
 
 The collector and remediation exporter share related evidence formats. Each
-report covers its own system; an end-to-end run across every project,
-including downstream ingestion, is the next proof to record.
+report covers its own system. One finding has now been taken across the
+trust-policy auditor, the owning repository and the evidence collector
+([runbook](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/FINDING-TO-FIX.md));
+a run across every project, including downstream ingestion, with an
+independent second operator, is still to record.
 
 ## Decisions exposed by deployment
 
