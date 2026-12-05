@@ -31,9 +31,9 @@ The [threat response log](THREAT-RESPONSE.md) maps AWS attack techniques to cont
 
 | Technique | What I shipped |
 |---|---|
+| GitHub Actions OIDC role with no `sub` condition, or a wildcard owner or repository name in `sub`, assumable by workflows in other repositories ([T1078.004](https://attack.mitre.org/techniques/T1078/004/)) | Privileged-access check that reports those trusts and lists every OIDC role's claim conditions: [grc-evidence-automation v0.3.0](https://github.com/DustyStudy/grc-evidence-automation/releases/tag/v0.3.0) |
 | Session Manager preferences document changed to run commands in other users' sessions or to redirect session logging ([T1562.008](https://attack.mitre.org/techniques/T1562/008/)) | Opt-in SCP denying changes to `SSM-SessionManagerRunShell` except by listed roles: [aws-org-guardrails v0.4.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.4.0) |
 | Backups deleted or made unrecoverable before ransomware ([T1490](https://attack.mitre.org/techniques/T1490/)) | Opt-in AWS Backup Vault Lock and deny-delete vault policy, plus an SCP against backup destruction: [fedramp-terraform-library v4.1.0](https://github.com/DustyStudy/fedramp-terraform-library/releases/tag/v4.1.0), [aws-org-guardrails v0.4.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.4.0) |
-| Secrets or instructions hidden with invisible, fullwidth or look-alike characters ([T1027.018](https://attack.mitre.org/techniques/T1027/018/)) | DLP and injection scanning on text with those characters folded: [ai-agent-security-toolkit v0.14.0](https://github.com/DustyStudy/ai-agent-security-toolkit/releases/tag/v0.14.0) |
 
 ## How the repos fit together
 
