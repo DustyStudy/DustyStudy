@@ -13,3 +13,5 @@
 ^https://nhimg\.org/
 # Account settings pages need a signed-in session (redirect to login).
 ^https://github\.com/settings/
+# defense.gov blocks automated requests (HTTP 403); the NSA advisories load in a browser.
+^https://media\.defense\.gov/
