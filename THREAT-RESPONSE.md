@@ -10,6 +10,12 @@ Severity rates the technique itself: what an attacker gains when it works agains
 
 Newest first.
 
+## 2026-12
+
+| Date | Technique | Severity | Seen in the wild | Coverage before | Change |
+|------|-----------|----------|------------------|-----------------|--------|
+| 2026-12-01 | GitHub Actions OIDC role whose trust has no `sub` condition, or a wildcard owner or repository name in `sub`, can be assumed by workflows in other repositories ([T1078.004](https://attack.mitre.org/techniques/T1078/004/)) | High | No public in-the-wild report found. [Datadog Security Labs, 2023: researchers scanning public repositories assumed a number of IAM roles whose trust did not check `sub`, one of them in a UK Government Digital Service account](https://securitylabs.datadoghq.com/articles/exploring-github-to-aws-keyless-authentication-flaws/); [Wiz: says researchers found companies whose role trust policy had no `sub` condition](https://www.wiz.io/blog/avoiding-mistakes-with-aws-oidc-integration-conditions). Both describe researcher findings, not attacker use, and GDS said its logs showed no exploitation. | `aws.iam_privileged_access` judged only AWS principals in a role trust policy and skipped federated ones. A GitHub OIDC trust open to any repository raised no finding, and the role was listed only when it was administrator-equivalent, could pass any role or had another trust finding. | [grc-evidence-automation v0.3.0](https://github.com/DustyStudy/grc-evidence-automation/releases/tag/v0.3.0) ([#64](https://github.com/DustyStudy/grc-evidence-automation/pull/64)): the check reports a GitHub OIDC trust with no `sub` condition, or a `StringLike` `sub` with a wildcard owner, as HIGH and a wildcard repository name as MEDIUM, and lists every role that trusts an IAM OIDC provider with its claim conditions. It does not judge the branch, environment or workflow part of `sub`, the `aud` value or providers other than GitHub. The no-`sub` and wildcard-owner rules are checked by unit tests only. The listing ran against a live account (run 4), and the wildcard-repository rule fired on a sandbox canary role (run 6): [live runs](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md). |
+
 ## 2026-11
 
 | Date | Technique | Severity | Seen in the wild | Coverage before | Change |
