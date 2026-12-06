@@ -24,7 +24,9 @@ or default security configurations. Instead, three pieces cover new repos:
    and opens one `baseline-drift` issue listing anything missed. It does not
    check every field step 2 sets. It only reads; fixing is step 2.
    A repo whose scans have not yet passed on its default branch is flagged
-   for having no required scan checks.
+   for having no required scan checks. A private repo's branch rules are
+   skipped only when GitHub says its plan can't have them; any other API
+   failure is reported as "couldn't be verified".
 
 ## Account settings (set once, by hand)
 
