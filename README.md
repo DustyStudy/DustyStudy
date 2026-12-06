@@ -33,9 +33,9 @@ The [threat response log](THREAT-RESPONSE.md) maps AWS attack techniques to cont
 
 | Technique | What I shipped |
 |---|---|
+| Traffic or signatures protected by classical public-key cryptography recorded now and decrypted or forged later, once that cryptography can be broken ("harvest now, decrypt later"; ATT&CK has no exact technique, and the capture step is closest to [T1040](https://attack.mitre.org/techniques/T1040/)) | Read-only Prowler checks, matching Wiz Rego rules and an opt-in detector for negotiated TLS, each grading key, certificate or TLS algorithms against NSA advisory PP-26-4956; merged, not yet released: [prowler-aws-template #51](https://github.com/DustyStudy/prowler-aws-template/pull/51), [wiz-cloud-config-rules #25](https://github.com/DustyStudy/wiz-cloud-config-rules/pull/25), [fedramp-terraform-library #121](https://github.com/DustyStudy/fedramp-terraform-library/pull/121) |
 | GitHub Actions OIDC role with no `sub` condition, or a wildcard owner or repository name in `sub`, assumable by workflows in other repositories ([T1078.004](https://attack.mitre.org/techniques/T1078/004/)) | Privileged-access check that reports those trusts and lists every OIDC role's claim conditions: [grc-evidence-automation v0.3.0](https://github.com/DustyStudy/grc-evidence-automation/releases/tag/v0.3.0) |
 | Session Manager preferences document changed to run commands in other users' sessions or to redirect session logging ([T1562.008](https://attack.mitre.org/techniques/T1562/008/)) | Opt-in SCP denying changes to `SSM-SessionManagerRunShell` except by listed roles: [aws-org-guardrails v0.4.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.4.0) |
-| Backups deleted or made unrecoverable before ransomware ([T1490](https://attack.mitre.org/techniques/T1490/)) | Opt-in AWS Backup Vault Lock and deny-delete vault policy, plus an SCP against backup destruction: [fedramp-terraform-library v4.1.0](https://github.com/DustyStudy/fedramp-terraform-library/releases/tag/v4.1.0), [aws-org-guardrails v0.4.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.4.0) |
 
 ## How the repos fit together
 
