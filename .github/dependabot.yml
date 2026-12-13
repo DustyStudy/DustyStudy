@@ -1,7 +1,7 @@
 version: 2
 updates:
   # Keeps the SHA pins in the shared security-scan workflow current. After a
-  # bump merges, tag it security-scan-vN and repin the callers.
+  # bump merges, re-pin the callers to the merge commit SHA.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

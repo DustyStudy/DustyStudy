@@ -122,7 +122,8 @@ fi
 # no longer exempt unless it requires approvals). Anything else gets a "Protect main" ruleset. Either way a PR must be up to date
 # with the base branch and have its review threads resolved.
 if current=$(gh api "$R/branches/$branch/protection" 2>/dev/null); then
-  # PUT replaces the whole rule, so every current setting is carried over.
+  # PUT replaces the whole rule, so every current setting is carried over,
+  # except force-pushes and branch deletion, which are always turned off.
   # Push restrictions do not exist on a personal account's repos.
   if jq -e '.required_pull_request_reviews | (.required_approving_review_count // 0) > 0
       or .require_code_owner_reviews == true or .require_last_push_approval == true' <<<"$current" >/dev/null; then
@@ -140,8 +141,8 @@ if current=$(gh api "$R/branches/$branch/protection" 2>/dev/null); then
         else . end),
       restrictions: null,
       required_linear_history: .required_linear_history.enabled,
-      allow_force_pushes: .allow_force_pushes.enabled,
-      allow_deletions: .allow_deletions.enabled,
+      allow_force_pushes: false,
+      allow_deletions: false,
       block_creations: .block_creations.enabled,
       required_conversation_resolution: true,
       lock_branch: .lock_branch.enabled,

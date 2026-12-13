@@ -59,7 +59,7 @@ jobs:
           fail: true
 
   # Runs the shared scan on this repo too, so a change to it is exercised
-  # here before a new security-scan-vN tag goes out to the other repos.
+  # here before the other repos re-pin to the new commit SHA.
   security-scan:
     name: Security scan
     uses: ./.github/workflows/security-scan.yml

@@ -22,6 +22,14 @@ on:
         description: Comma-separated Checkov frameworks. Empty scans all.
         type: string
         default: ""
+      allow-scanner-config-changes:
+        description: >-
+          Let a same-repo pull request change scanner config or ignore files
+          (.gitleaks.toml, .gitleaksignore, trivy.yaml, .trivyignore,
+          zizmor.yml, .semgrepignore, .checkov.yml). Off: the Gitleaks check
+          fails on such a PR. Ignored for fork PRs.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,6 +66,29 @@ jobs:
 
       - name: Scan full history for secrets
         run: ./gitleaks git . --redact --verbose
+
+      # The scanners read these files from the checked-out PR, so a PR could
+      # switch off its own scan. Checked in this job because it is a required
+      # check; a separate job that fails would leave this one green. The
+      # opt-out input is ignored for fork PRs. Limits: inline suppressions
+      # (gitleaks:allow, nosemgrep, checkov:skip, trivy:ignore, zizmor:
+      # ignore) are not caught, and a PR that edits the caller workflow can
+      # drop or replace this job, so review .github/workflows/ changes.
+      - name: Block scanner config changes in pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          ALLOW: ${{ inputs.allow-scanner-config-changes && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          # A failed diff fails the step instead of passing as "no changes".
+          git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+          changed=$(grep -E '(^|/)(\.gitleaks\.toml|\.gitleaksignore|trivy\.ya?ml|\.trivyignore(\.yaml)?|\.?zizmor\.ya?ml|\.semgrepignore|\.checkov\.ya?ml)$' "$RUNNER_TEMP/changed.txt" | tr '\n' ' ' || true)
+          [ -z "$changed" ] && exit 0
+          if [ "$ALLOW" = true ]; then
+            echo "::warning::Scanner config changed (allowed by allow-scanner-config-changes): $changed"
+          else
+            echo "::error::This PR changes scanner config or ignore files: $changed. Review them in a separate PR from the owner, or set allow-scanner-config-changes in the caller (same-repo PRs only)."
+            exit 1
+          fi
 
   checkov:
     name: Misconfiguration (Checkov)
