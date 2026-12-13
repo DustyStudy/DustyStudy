@@ -19,7 +19,7 @@ where a playbook can act. The circuit breaker gives the operator a single
 way to stop new actions during an incident.
 
 [Pipeline and live playbook evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md)
-covers eight runs, including six playbooks, approval denial, timeout, delivery
+covers nine runs, including six playbooks, approval denial, timeout, delivery
 recovery and cross-account execution. The
 [case study](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md)
 follows one finding through a failed approval delivery to exported evidence.
