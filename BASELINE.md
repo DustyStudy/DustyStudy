@@ -74,13 +74,28 @@ jobs:
       id-token: write
     with:
       working-directory: terraform
-      plan-role-arn: ${{ vars.AWS_PLAN_ROLE_ARN }}
+      # Push to main only: a PR cannot use an environment limited to main.
+      plan-role-arn: ${{ github.event_name == 'push' && vars.AWS_PLAN_ROLE_ARN || '' }}
+      plan-environment: terraform-plan
       aws-region: us-gov-west-1
 ```
 
 AWS access is OIDC role assumption only. The partition comes from the role
 ARN (`arn:aws` or `arn:aws-us-gov`), and a GovCloud role is rejected unless
-the region is `us-gov-west-1` or `us-gov-east-1`.
+the region is `us-gov-west-1` or `us-gov-east-1`. Bind each role's trust to a
+GitHub environment (`sub = repo:<owner>/<repo>:environment:<env>`) limited to
+`main`, not to a branch or `pull_request`. Create the environment before the
+trust names it: a workflow that names a missing environment creates it
+unprotected. See the comments in [`oidc-aws.yml`](.github/workflows/oidc-aws.yml).
+
+`security-scan.yml` fails a pull request that changes scanner config or
+ignore files (`.gitleaks.toml`, `.gitleaksignore`, `trivy.yaml`,
+`.trivyignore`, `zizmor.yml`, `.semgrepignore`, `.checkov.yml`). A caller can
+allow it for same-repo PRs with `allow-scanner-config-changes: true`; since the
+caller workflow is part of the PR too, put those files and `.github/workflows/`
+under CODEOWNERS where a second reviewer exists. Inline suppression comments
+in the scanned code are not caught, and a PR that edits the caller workflow
+can drop the scan, so review `.github/workflows/` changes in every PR.
 
 ## What Free does not cover
 

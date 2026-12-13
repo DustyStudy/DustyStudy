@@ -9,8 +9,8 @@
 # The report is posted to a public repo, so private repos are counted but
 # not named. SHOW_PRIVATE=1 names them too, for a local run.
 #
-# Checks: branch rules (PR required, no force-push, enforce_admins on classic
-# protection, no ruleset bypass actors, the Gitleaks, Trivy and zizmor scan
+# Checks: branch rules (PR required, no force-push or deletion, enforce_admins
+# on classic protection, no ruleset bypass actors, the Gitleaks, Trivy and zizmor scan
 # checks required in repos that have workflows), squash-only merging, wiki off,
 # Dependabot alerts and security updates, Actions SHA pinning, read-only
 # default token, fork PR approval, dependabot.yml, workflows not disabled,
@@ -34,6 +34,13 @@ ok() { gh api "$@" >/dev/null 2>&1; }
 # get <fallback> <gh api args>: the value, or the fallback if the call fails
 # (gh prints the error body to stdout, so `|| echo` alone would append it).
 get() { local fb=$1 out; shift; out=$(gh api "$@" 2>/dev/null) && echo "$out" || echo "$fb"; }
+# classic_allows <setting> <rule type>: classic protection ($prot) doesn't
+# say allow_<setting> is off, and no ruleset rule on the branch
+# ($rule_types) blocks it either.
+classic_allows() {
+  [ "$(jq -r ".allow_$1.enabled" <<<"$prot")" != false ] &&
+    ! jq -e --arg t "$2" 'index($t)' <<<"$rule_types" >/dev/null
+}
 
 # REPOS="a b" limits the audit to those repos.
 repos=${REPOS:-$(gh api --paginate "user/repos?affiliation=owner&per_page=100" \
@@ -70,6 +77,12 @@ for name in $repos; do
   elif ok "$R/branches/$branch/protection/required_pull_request_reviews"; then
     ea=$(get false "$R/branches/$branch/protection/enforce_admins" --jq .enabled)
     [ "$ea" = true ] || gaps+=("enforce_admins off")
+    # Classic protection can allow force-pushes and deletion; an unreadable
+    # value counts as allowed. A ruleset rule on the same branch still blocks.
+    prot=$(get '{}' "$R/branches/$branch/protection")
+    rule_types=$(get '[]' "$R/rules/branches/$branch" --jq '[.[].type]')
+    classic_allows force_pushes non_fast_forward && gaps+=("force-push to $branch allowed")
+    classic_allows deletions deletion && gaps+=("deletion of $branch allowed")
   else
     has_pr_rule=$(get false "$R/rules/branches/$branch" --jq 'any(.[]; .type == "pull_request")')
     [ "$has_pr_rule" = true ] || gaps+=("no PR-required ruleset on $branch")

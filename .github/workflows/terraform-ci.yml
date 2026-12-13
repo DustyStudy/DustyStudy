@@ -14,6 +14,14 @@ name: Terraform CI (reusable)
 #         working-directory: terraform
 #         plan-role-arn: ${{ vars.AWS_PLAN_ROLE_ARN }}
 #         aws-region: us-east-1
+#         plan-environment: terraform-plan
+#
+# Bind the plan role's trust to the environment, as oidc-aws.yml explains:
+# sub = repo:<owner>/<repo>:environment:terraform-plan, with the environment
+# limited to main. A pull request cannot run in that environment (the plan
+# job fails), so set the role only on push, e.g.
+#   plan-role-arn: ${{ github.event_name == 'push' && vars.AWS_PLAN_ROLE_ARN || '' }}
+# Do not add the `pull_request` sub to the plan role: see oidc-aws.yml.
 
 on:
   workflow_call:
@@ -30,6 +38,13 @@ on:
         description: >-
           IAM role ARN to assume over OIDC for `terraform plan`. The partition
           (arn:aws or arn:aws-us-gov) comes from this ARN. Empty skips the plan.
+        type: string
+        default: ""
+      plan-environment:
+        description: >-
+          GitHub environment the plan job runs in; the plan role's trust
+          should require sub = repo:<owner>/<repo>:environment:<this name>.
+          Empty runs it with no environment.
         type: string
         default: ""
       aws-region:
@@ -111,6 +126,7 @@ jobs:
     needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: ${{ inputs.plan-environment }}
     permissions:
       contents: read
       id-token: write

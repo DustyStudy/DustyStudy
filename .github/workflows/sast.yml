@@ -2,6 +2,8 @@ name: SAST (reusable)
 
 # Semgrep static analysis. Secret scanning lives in security-scan.yml
 # (Gitleaks over full history) plus GitHub push protection, so call both.
+# security-scan.yml's Gitleaks job also fails a pull request that edits
+# .semgrepignore. Inline `nosemgrep` comments still need review.
 #
 #   jobs:
 #     sast:

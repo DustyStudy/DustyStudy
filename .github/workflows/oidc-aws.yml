@@ -14,26 +14,45 @@ name: AWS OIDC check (reusable)
 #       with:
 #         role-arn: ${{ vars.AWS_READONLY_ROLE_ARN }}
 #         aws-region: us-gov-west-1
+#         environment: aws-readonly
 #
-# Trust policy for the role (fill in the partition, account and repo):
+# Trust policy for the role. Bind it to a GitHub environment, not a branch:
+# a `sub` of `ref:refs/heads/main` or `pull_request` names no workflow file,
+# so any workflow on main, or any workflow a pull request adds, can assume
+# the role. A job presents `environment:<name>` only when it runs in that
+# environment, and the environment's deployment rule decides which branches
+# may use it. Fill in the partition, account and repo; in Terraform write
+# the ARN as "arn:${data.aws_partition.current.partition}:iam::...":
 #
 #   "Principal": {"Federated": "arn:${Partition}:iam::${Account}:oidc-provider/token.actions.githubusercontent.com"},
 #   "Action": "sts:AssumeRoleWithWebIdentity",
 #   "Condition": {
 #     "StringEquals": {
 #       "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-#       "token.actions.githubusercontent.com:sub": "repo:DustyStudy/<repo>:ref:refs/heads/main"
+#       "token.actions.githubusercontent.com:sub": "repo:DustyStudy/<repo>:environment:aws-readonly"
 #     }
 #   }
 #
-# Use StringEquals, not StringLike: there is no wildcard to match. A job
-# run by a pull request presents
-# sub = repo:DustyStudy/<repo>:pull_request instead, so a role that runs
-# `terraform plan` on PRs (terraform-ci.yml) must list that value too:
-#   "token.actions.githubusercontent.com:sub": ["repo:DustyStudy/<repo>:ref:refs/heads/main", "repo:DustyStudy/<repo>:pull_request"]
-# Keep that role read-only: the PR's Terraform code runs with its
-# credentials. In a public repo the plan output is in public Actions logs,
-# so run plans for real infrastructure from a private repo.
+# Use StringEquals, not StringLike: there is no wildcard to match. In the
+# repo's settings, limit the environment's deployment branches to main (and
+# add required reviewers for a role that can change anything). Create the
+# environment and its branch rule before the trust names it, and never
+# delete or rename it while the trust still does: a workflow that names a
+# missing environment creates it with no protection rules. A repository
+# admin can still edit or bypass the rule, so treat admins as trusted.
+#
+# Pull requests: a PR job cannot use an environment limited to main, so it
+# gets no credentials. Do not add `repo:DustyStudy/<repo>:pull_request` to a
+# role's `sub` to work around that: the PR's own code, including any
+# workflow it adds, runs with the role. If PR plans are needed, give them a
+# separate role that can read no state, data, secrets or account metadata,
+# and remember a public repo's plan output is in public Actions logs.
+#
+# Alternative to an environment: customise the repo's OIDC subject to
+# include `job_workflow_ref`, and match the full value in `sub`. For a job
+# that calls this reusable workflow, that claim names this file, not the
+# caller's, so it does not stop another workflow in the repo calling it;
+# the environment binding does.
 
 on:
   workflow_call:
@@ -46,6 +65,13 @@ on:
         description: AWS region. GovCloud allows only us-gov-west-1 and us-gov-east-1.
         type: string
         required: true
+      environment:
+        description: >-
+          GitHub environment the job runs in. The role's trust should require
+          sub = repo:<owner>/<repo>:environment:<this name>. Empty runs the
+          job with no environment (sub then names the branch or pull_request).
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -55,6 +81,7 @@ jobs:
     name: Assume AWS role (OIDC)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: ${{ inputs.environment }}
     permissions:
       contents: read
       id-token: write
