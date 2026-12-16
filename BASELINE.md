@@ -14,11 +14,12 @@ or default security configurations. Instead, three pieces cover new repos:
    branch deletion, wiki off, the branch ruleset (or tightens an existing
    one), Dependabot, secret scanning with push protection, private
    vulnerability reporting, CodeQL default setup (public repos), SHA pinning,
-   a read-only token, and approval for outside fork PRs. It runs inside
+   a read-only token, and approval for outside fork PRs. On a branch with
+   classic protection it always turns off force-push and deletion. It runs inside
    `new-repo.sh`; run it by hand after fixing a first CI run that failed.
 3. **The weekly [baseline audit](.github/workflows/baseline-audit.yml)**
    checks every repo for the main settings step 2 applies (branch rules,
-   required scan checks, `enforce_admins`, bypass actors, merge style,
+   no force-push or deletion, required scan checks, `enforce_admins`, bypass actors, merge style,
    Dependabot, SHA pinning, read-only token, and on public repos secret
    scanning, CodeQL, fork PR approval and private vulnerability reporting)
    and opens one `baseline-drift` issue listing anything missed. It does not
