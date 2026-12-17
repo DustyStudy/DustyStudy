@@ -135,6 +135,8 @@ for name in $repos; do
     | if all(.[]; type == "boolean") then @csv else empty end
   ' <<<"$meta")
   if [ -z "$merge_methods" ]; then
+    # $owner and $name below are GraphQL variables, not shell expansions.
+    # shellcheck disable=SC2016
     merge_methods=$(get unknown graphql \
       -f 'query=query($owner: String!, $name: String!) {
         repository(owner: $owner, name: $name) {

@@ -1,0 +1,58 @@
+name: Shellcheck
+
+# Lints every tracked *.sh file and every tracked script with a bash/sh
+# shebang, using the shellcheck binary preinstalled on ubuntu runners.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: Shellcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: block
+          # Only checkout talks to the network: github.com serves the git
+          # fetch, api.github.com the repo lookup. shellcheck runs offline.
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run shellcheck
+        run: |
+          shellcheck --version
+          files=()
+          while IFS= read -r -d '' f; do
+            # Symlinks are skipped: a tracked target is linted under its own path.
+            if [ -L "$f" ] || [ ! -f "$f" ]; then continue; fi
+            if [[ $f == *.sh ]]; then files+=("$f"); continue; fi
+            first=
+            IFS= read -r first < "$f" || true
+            if [[ $first =~ ^#!.*[/[:space:]](ba)?sh([[:space:]]|$) ]]; then
+              files+=("$f")
+            fi
+          done < <(git ls-files -z)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::no shell scripts found; the file discovery is broken"
+            exit 1
+          fi
+          printf 'Checking %s\n' "${files[@]}"
+          shellcheck -- "${files[@]}"
