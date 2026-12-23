@@ -85,7 +85,7 @@ dry run: the burst shows that none were lost, not that 500 remediations ran.
 
 The orchestrator's
 [cost](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md#cost)
-is about $2.70 a month fixed, plus about $0.0002 for a dry-run finding and
+is about $2.70 a month fixed, plus about $0.00025 for a dry-run finding and
 $0.004 to $0.006 for a remediated one, at list prices.
 
 Still to record: collection duration and cost for the evidence collector, at
