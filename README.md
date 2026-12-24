@@ -1,6 +1,6 @@
 # Dustin Arrington
 
-Senior Cloud Engineer. I build and test security controls for AWS, including GovCloud, and for AI agents.
+Cloud Engineer focused on cloud security and AI engineering. I build security controls for AWS, including GovCloud, and build, test and secure LLM agent tooling.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dustyarrington/)
 
@@ -14,12 +14,12 @@ Senior Cloud Engineer. I build and test security controls for AWS, including Gov
 - [**wiz-cloud-config-rules**](https://github.com/DustyStudy/wiz-cloud-config-rules): custom Wiz rules in Rego, tested against real AWS and GovCloud configurations but not yet in a Wiz tenant. [Live results](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md)
 - [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a free web application firewall module for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
 
-## AI security
+## AI engineering
 
-- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): a Python library that limits what a prompt-injected AI agent can do, and measures how well that works. [Results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
+- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): a Python library on PyPI that limits what a prompt-injected agent can do and measures how well that works. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP and LiteLLM. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
+- [**issue-factory**](https://github.com/DustyStudy/issue-factory): a multi-agent pipeline that turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
+- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): combines fixed rules with an LLM review to rate each pull request and set how many approvals it needs. The LLM can raise the rating but never lower it.
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
-- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates the risk of each pull request and sets how many approvals it needs. The AI reviewer can raise the rating but never lower it.
-- [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
 - [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): Claude Code skills for AWS attack paths and FedRAMP work.
 
 Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open.
@@ -32,7 +32,7 @@ The [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques 
 
 - **Cloud and infrastructure as code:** AWS, GovCloud, Terraform, GitHub Actions (OIDC)
 - **Security:** Security Hub, GuardDuty, AWS Config, IAM Access Analyzer, Prowler, Wiz, OPA/Rego, Checkov, Trivy, Gitleaks, MITRE ATT&CK
-- **AI security:** OWASP Top 10 for LLM Applications, prompt injection, MCP, LiteLLM, Amazon Bedrock and SageMaker guardrails
+- **AI:** LLM agents, evaluation, Claude API, MCP, LiteLLM, Amazon Bedrock, prompt injection defense, OWASP Top 10 for LLM Applications
 - **Languages:** Python, HCL, Rego, PowerShell, Bash
 - **Compliance:** NIST 800-53 Rev5, FedRAMP Rev5 and 20x, SOC 2, ISO 27001:2022
 
