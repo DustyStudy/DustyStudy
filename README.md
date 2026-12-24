@@ -33,7 +33,7 @@ The [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques 
 - **Cloud and infrastructure as code:** AWS, GovCloud, Terraform, GitHub Actions (OIDC)
 - **Security:** Security Hub, GuardDuty, AWS Config, IAM Access Analyzer, Prowler, Wiz, OPA/Rego, Checkov, Trivy, Gitleaks, MITRE ATT&CK
 - **AI:** LLM agents, evaluation, Claude API, MCP, LiteLLM, Amazon Bedrock, prompt injection defense, OWASP Top 10 for LLM Applications
-- **Languages:** Python, TypeScript, C++, HCL, Rego, PowerShell, Bash
+- **Languages:** Python, HCL, Rego, PowerShell, Bash
 - **Compliance:** NIST 800-53 Rev5, FedRAMP Rev5 and 20x, SOC 2, ISO 27001:2022
 
 I use AI coding assistants (Claude Code) for drafting and review. I design each system and verify it with tests.
