@@ -13,6 +13,7 @@ Cloud Engineer focused on cloud security and AI engineering. I build security co
 - [**prowler-aws-template**](https://github.com/DustyStudy/prowler-aws-template): weekly Prowler scans of a whole AWS organization from GitHub Actions, with no stored AWS keys and optional AI triage. [Live results](https://github.com/DustyStudy/prowler-aws-template/blob/main/docs/PROOF.md)
 - [**wiz-cloud-config-rules**](https://github.com/DustyStudy/wiz-cloud-config-rules): custom Wiz rules in Rego, tested against real AWS and GovCloud configurations but not yet in a Wiz tenant. [Live results](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md)
 - [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a free web application firewall module for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
+- [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): map AWS attack techniques to detections and controls, and FedRAMP requirements to cloud services. Packaged as Claude Code skills.
 
 ## AI engineering
 
@@ -20,8 +21,6 @@ Cloud Engineer focused on cloud security and AI engineering. I build security co
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): a multi-agent pipeline that turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): combines fixed rules with an LLM review to rate each pull request and set how many approvals it needs. The LLM can raise the rating but never lower it.
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
-- [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): Claude Code skills for AWS attack paths and FedRAMP work.
-
 Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open.
 
 ## Threat-informed hardening
