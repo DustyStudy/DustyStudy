@@ -2,7 +2,7 @@
 
 These projects explore one operating model: prevent avoidable changes, use
 short-lived access, detect drift, govern remediation, and retain evidence of
-what happened. The repository diagram shows the intended integration; the
+what happened. The [repository diagram](#how-the-repos-fit-together) shows the intended integration; the
 evidence below identifies the components exercised in live AWS accounts.
 
 ## A finding's path through the system
@@ -19,11 +19,35 @@ where a playbook can act. The circuit breaker gives the operator a single
 way to stop new actions during an incident.
 
 [Pipeline and live playbook evidence](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md)
-covers nine runs, including six playbooks, approval denial, timeout, delivery
+covers twelve runs, including six playbooks, approval denial, timeout, delivery
 recovery and cross-account execution. The
 [case study](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md)
 follows one finding through a failed approval delivery to exported evidence.
 These results apply to the revision each run names, not to every later change.
+
+## How the repos fit together
+
+```mermaid
+flowchart LR
+  subgraph prevent["Prevent"]
+    org["aws-org-guardrails<br/>org SCPs, permissions boundary,<br/>Bedrock and SageMaker guardrails"]
+    lib["fedramp-terraform-library<br/>hardened baselines and auditors"]
+  end
+  subgraph detect["Detect"]
+    prowler["prowler-aws-template<br/>org-wide CSPM scans"]
+    wiz["wiz-cloud-config-rules<br/>custom Wiz CSPM rules"]
+    sh["Security Hub findings"]
+  end
+  subgraph respond["Respond"]
+    rem["aws-remediation-orchestrator<br/>governed auto-remediation"]
+  end
+  subgraph prove["Evidence"]
+    grc["grc-evidence-automation<br/>tamper-evident control evidence"]
+  end
+  prevent --> detect --> respond
+  sh --> rem
+  respond --> prove
+```
 
 ## What the live runs establish
 
@@ -38,6 +62,18 @@ trust-policy auditor, the owning repository and the evidence collector
 a run across every project, including downstream ingestion, with an
 independent second operator, is still to record.
 
+## Verification summary
+
+Each live result applies only to the revision it ran on. All runs used my own AWS organizations: the commercial one, plus a GovCloud (US) test organization for the FedRAMP Terraform library, the organization guardrails, the evidence collector, the Wiz rules and the remediation orchestrator. None covers production use.
+
+| System | Latest run and release | What it showed | Still open |
+|---|---|---|---|
+| [Remediation orchestrator](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md) | [v2.3.0](https://github.com/DustyStudy/aws-remediation-orchestrator/releases/tag/v2.3.0) (2026-12-23); runs 10 to 12 tested its code before the tag | IAM-signed approve, deny and timeout; six playbooks across a hub and two member accounts; approval recovery; a 500-finding burst under Lambda throttling (dry run); an approver role limited to one permission; the 2.2.0 fixes made after run 9; cost, about $2.70 a month plus $0.00025 per dry-run finding; the core checks and playbooks in GovCloud; the Wiz bridge with made-up payloads; patch now installing Windows updates | A real Wiz tenant; patching in waves; the Wiz bridge and patch now in GovCloud |
+| [Organization guardrails](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md) | GovCloud run 5 (2026-12-23), released in v0.7.0 | 69 of 69 GovCloud probes, including Bedrock API keys, and 6 read-backs; 19 of 19 checks on the three Lambda modules; 62 commercial probes across three runs; the opt-in backup-destruction SCP denied vault teardown | A signed-in account root user (the SCPs blocked creating its password); the cost guardrail and Claude gateway modules; the model allow-list on the `bedrock-mantle` endpoint; [listed exceptions](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md#not-covered-by-these-runs) |
+| [FedRAMP Terraform library](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md) | GovCloud (2026-12-24), released in v5.1.0; commercial at v4.1.0 | All 25 modules in GovCloud, 145 of 145 checks passed, including blocked web attacks, a Fargate task with a logged ECS Exec session, Security Hub's NIST standard, cross-account trust and patching a real server; the run found and fixed two VPC endpoint bugs; 16 of 24 modules in commercial | The WAF IP reputation rule and four Windows CVE rules firing; `us-gov-east-1`; ECS Exec through the commercial endpoint defaults; [listed exceptions](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md#later-run-aws-govcloud-gaps-closed) |
+| [Evidence collector](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md) | GovCloud run 7 (2026-12-07), its fixes shipped in v0.5.0 (later review fixes unit-tested only); commercial runs 3 to 6 | Signed, chained runs passed pinned `verify`; Object Lock refused deletes; delete markers hiding a run were caught; 20 calls the collector role must not make were denied (commercial) | GCP and the HTTP sink; schedule, alarms and delete markers in GovCloud; a version purged outright leaves no marker |
+| [Wiz rules](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md) | GovCloud (v0.4.0) and [commercial](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/COMMERCIAL-LIVE-TEST.md) (v0.4.1), 2026-12-07 | All 23 rules matched the expected result on real GovCloud configurations (194 results) and a non-compliant GovCloud stack (148); a mixed commercial stack graded as expected (74) | A real Wiz tenant |
+
 ## Live-run detail
 
 Each live result applies only to the revision it ran on. All runs used my
@@ -47,8 +83,8 @@ organization. None covers production use.
 | System | Revision tested live | What ran in AWS | CI only | Still open |
 |---|---|---|---|---|
 | [Remediation orchestrator](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md) | [`f2ac7c0`](https://github.com/DustyStudy/aws-remediation-orchestrator/commit/f2ac7c0001b7b985d01ef52d0712773537d100f3) (case study); 2.0.0, 2.0.1 and 2.1.0 (runs 6 to 8); the 2.2.0 candidate [`788a88c`](https://github.com/DustyStudy/aws-remediation-orchestrator/commit/788a88ca6a516ff8470ee5c767283d69ea27b169) (run 9, 2026-12-05); `main` after 2.2.0, [`2754835`](https://github.com/DustyStudy/aws-remediation-orchestrator/commit/2754835) (run 10, 2026-12-23); the run 10 code in GovCloud (run 11) and with four fixes (run 12), both 2026-12-23. Runs 10 to 12 came before the [v2.3.0](https://github.com/DustyStudy/aws-remediation-orchestrator/releases/tag/v2.3.0) tag, which adds one patch-now tag check covered by unit tests only | Approval recovery, playbooks in member accounts, execution time limit, and a 500-finding burst under Lambda throttling (dry run, no playbooks). Run 9: IAM-signed approve, deny and timeout, six playbooks across the hub and two member accounts, and the evidence export. Run 10: an approver role limited to the approval route, the 2.2.0 fixes made after run 9, the ledger entries for a timed-out execution of seven findings, and one finding per Security Hub event. Run 11: the same checks and the playbooks in GovCloud (`us-gov-west-1`), one hub and one member. Run 12: the Wiz bridge with made-up payloads, and patch now signing in from GitHub and installing Windows updates; it found four defects, all fixed | That patch now sends its wave size and error limit to Systems Manager | A real Wiz tenant; patching several servers in waves; the reviewer rule on the patch-now environment; the Wiz bridge and patch now in GovCloud; an Identity Center permission set as the approver |
-| [Organization guardrails](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md) | v0.2.1 (run 1); runs 2 and 3 name no release; GovCloud run 4 on [PR 67](https://github.com/DustyStudy/aws-org-guardrails/pull/67) (2026-12-07); released in [v0.6.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.6.0) | Commercial: 62 policy probes across three runs, plus Identity Center checks; the opt-in backup-destruction SCP, applied at the root (commit `9a99bc4` in a private org repo), denied two vault teardown calls on 2026-11-29 ([ROLLOUT.md](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/ROLLOUT.md)). GovCloud (`us-gov-west-1`, FIPS endpoints): 61 of 61 probes and 6 read-backs matched across the baseline SCPs, the permissions boundary, five of the seven AI/ML SCPs and Identity Center. The first plan found that the permissions boundary module could not be planned in GovCloud, and the run showed that allowing only one GovCloud region denies Bedrock `us-gov.*` cross-region inference; the module bug is fixed | Releases v0.4.0 and v0.5.0 have no probe run in PROOF.md | Account root user, Bedrock API keys, customer managed policies in Identity Center; the Lambda detective and remediation modules were not deployed in either partition |
-| [FedRAMP Terraform library](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md) | v4.1.0 (latest commercial run); GovCloud run on [PR 125](https://github.com/DustyStudy/fedramp-terraform-library/pull/125) (2026-12-06), released in [v5.0.0](https://github.com/DustyStudy/fedramp-terraform-library/releases/tag/v5.0.0); earlier runs name no release | Commercial: 16 of 24 modules deployed and probed, plus the burst detector and AWS Backup expiring a recovery point under governance-mode Vault Lock in the v4.1.0 run. GovCloud (`us-gov-west-1`, FIPS endpoints): all 25 modules deployed and probed, 112 of 116 checks passed, the 4 misses explained; the run found two settings that showed a change on every plan and a GuardDuty setup-order bug, all fixed | The Moderate and High roots as a whole | Security Hub's NIST standard with AWS Config on; cross-account trust checks from the management account |
+| [Organization guardrails](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md) | v0.2.1 (run 1); runs 2 and 3 name no release (run 5 is in the summary above); GovCloud run 4 on [PR 67](https://github.com/DustyStudy/aws-org-guardrails/pull/67) (2026-12-07); released in [v0.6.0](https://github.com/DustyStudy/aws-org-guardrails/releases/tag/v0.6.0) | Commercial: 62 policy probes across three runs, plus Identity Center checks; the opt-in backup-destruction SCP, applied at the root (commit `9a99bc4` in a private org repo), denied two vault teardown calls on 2026-11-29 ([ROLLOUT.md](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/ROLLOUT.md)). GovCloud (`us-gov-west-1`, FIPS endpoints): 61 of 61 probes and 6 read-backs matched across the baseline SCPs, the permissions boundary, five of the seven AI/ML SCPs and Identity Center. The first plan found that the permissions boundary module could not be planned in GovCloud, and the run showed that allowing only one GovCloud region denies Bedrock `us-gov.*` cross-region inference; the module bug is fixed | Releases v0.4.0 and v0.5.0 have no probe run in PROOF.md | Account root user, Bedrock API keys, customer managed policies in Identity Center; the Lambda detective and remediation modules were not deployed in either partition |
+| [FedRAMP Terraform library](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md) | v4.1.0 (latest commercial run; the 2026-12-24 GovCloud run is in the summary above); GovCloud run on [PR 125](https://github.com/DustyStudy/fedramp-terraform-library/pull/125) (2026-12-06), released in [v5.0.0](https://github.com/DustyStudy/fedramp-terraform-library/releases/tag/v5.0.0); earlier runs name no release | Commercial: 16 of 24 modules deployed and probed, plus the burst detector and AWS Backup expiring a recovery point under governance-mode Vault Lock in the v4.1.0 run. GovCloud (`us-gov-west-1`, FIPS endpoints): all 25 modules deployed and probed, 112 of 116 checks passed, the 4 misses explained; the run found two settings that showed a change on every plan and a GuardDuty setup-order bug, all fixed | The Moderate and High roots as a whole | Security Hub's NIST standard with AWS Config on; cross-account trust checks from the management account |
 | [Evidence collector](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md) | [`df02dc4`](https://github.com/DustyStudy/grc-evidence-automation/commit/df02dc4d17a53a19993b2c1d6e948823f8c61826) (run 3) | 22 collectors with no errors, KMS manifest signing, the run hash chain, and pinned `verify` against real S3 and KMS, including tampered copies. Deleting the newest run went undetected in runs 2 and 3 (`verify` reported `OK: 2 run(s) verified`); S3 delete markers did show the deletion | The collector role's denials were simulated in this run (live in run 5) | See run 5 |
 | [Evidence collector: delete-marker fix](https://github.com/DustyStudy/grc-evidence-automation/pull/62) | [`0a566bc`](https://github.com/DustyStudy/grc-evidence-automation/commit/0a566bcb3480fb2705945bea66f68c510824c659) ([run 4](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md#run-4-2026-12-01-delete-markers-and-oidc-trusts-from-the-cli), CLI, unsigned) | In a versioned sandbox bucket, `verify s3://` passed three runs, then failed once the newest run was deleted with a plain `DeleteObject`, naming its delete marker | None | Lifecycle expiry; a version purged outright leaves no marker (in run 5, Object Lock refused deleting a retained version) |
 | [Evidence collector: Lambda with Object Lock](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md#run-5-2026-11-29-to-2026-12-02-the-lambda-stack-with-object-lock-the-schedule-and-two-accounts) | [`2e89830`](https://github.com/DustyStudy/grc-evidence-automation/commit/2e898300861f8b63de585e119c9e539b36857dc8) (run 5) | Two days on the daily schedule with a second account and Object Lock COMPLIANCE: 5 signed runs passed pinned `verify`; on a copy of three signed runs, delete markers hiding the newest or a middle run were caught; 20 calls the collector role must not make were denied as that role; separately, from a workstation, an SSO token refreshed over `oidc-fips`. The released missed-run alarm stayed `OK` and was replaced ([PR 68](https://github.com/DustyStudy/grc-evidence-automation/pull/68)) | Every run hidden, then a new chain (moto) | GCP, the HTTP sink (GovCloud: see run 7) |
