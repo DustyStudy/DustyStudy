@@ -116,7 +116,3 @@ can drop the scan, so review `.github/workflows/` changes in every PR.
 - **Nothing applies settings at creation time.** A personal account has no
   repo-created hook, so `new-repo.sh` is the only path that sets a repo up.
   A repo made by hand is caught by the weekly audit, not prevented.
-
-## Pull requests to this repo
-
-[pr-risk-gate](https://github.com/DustyStudy/pr-risk-gate) rates each PR's diff and posts the `pr-risk-gate` check. A person merges.
