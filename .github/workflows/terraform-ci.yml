@@ -71,7 +71,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -103,7 +103,7 @@ jobs:
       contents: read
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -113,7 +113,7 @@ jobs:
           persist-credentials: false
 
       - name: Run Checkov (blocking)
-        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12.3151.0
         with:
           directory: ${{ inputs.working-directory }}
           framework: terraform
@@ -135,7 +135,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
