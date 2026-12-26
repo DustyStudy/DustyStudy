@@ -1,32 +1,39 @@
 # Dustin Arrington
 
-Cloud Engineer focused on cloud security and AI engineering. I build security controls for AWS, including GovCloud, and build, test and secure LLM agent tooling.
+**Open-source tools that lock down AWS and keep AI agents under control.** Free, MIT-licensed and tested.
+
+I'm a Cloud Engineer focused on cloud security and AI engineering. I build security controls for AWS, including GovCloud, and build, test and secure LLM agent tooling.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dustyarrington/)
 
+## Try one now
+
+Attack a simulated AI agent and watch the toolkit block it. No API key needed:
+
+```bash
+pip install "ai-agent-security-toolkit[fuzz]"
+agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,prompt_leak --quiet
+```
+
 ## Cloud security
 
-- [**aws-org-guardrails**](https://github.com/DustyStudy/aws-org-guardrails): Terraform guardrails for AWS Organizations: SCPs, a permissions boundary, and controls for Bedrock and SageMaker. [Live results](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md)
-- [**aws-remediation-orchestrator**](https://github.com/DustyStudy/aws-remediation-orchestrator): fixes Security Hub findings with rate limits, human approval for disruptive changes, and an audit trail. [Live results](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md) · [Case study](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md)
-- [**fedramp-terraform-library**](https://github.com/DustyStudy/fedramp-terraform-library): Terraform modules for hardened AWS accounts, mapped to NIST 800-53 and FedRAMP. All 25 were deployed and tested in GovCloud. [Live results](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md)
+- [**aws-org-guardrails**](https://github.com/DustyStudy/aws-org-guardrails): Terraform guardrails for a whole AWS organization, including Bedrock and SageMaker. [Live results](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md)
+- [**aws-remediation-orchestrator**](https://github.com/DustyStudy/aws-remediation-orchestrator): fixes Security Hub findings, with rate limits, an audit trail and human approval for disruptive changes. [Live results](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/PROOF.md) · [Case study](https://github.com/DustyStudy/aws-remediation-orchestrator/blob/main/docs/CASE-STUDY.md)
+- [**fedramp-terraform-library**](https://github.com/DustyStudy/fedramp-terraform-library): hardened AWS modules mapped to NIST 800-53 and FedRAMP, all deployed and tested in GovCloud. [Live results](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md)
 - [**grc-evidence-automation**](https://github.com/DustyStudy/grc-evidence-automation): collects tamper-evident audit evidence for SOC 2, ISO 27001, NIST 800-53 and FedRAMP 20x. [Live results](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md)
-- [**prowler-aws-template**](https://github.com/DustyStudy/prowler-aws-template): weekly Prowler scans of a whole AWS organization from GitHub Actions, with no stored AWS keys and optional AI triage. [Live results](https://github.com/DustyStudy/prowler-aws-template/blob/main/docs/PROOF.md)
-- [**wiz-cloud-config-rules**](https://github.com/DustyStudy/wiz-cloud-config-rules): custom Wiz rules in Rego, tested against real AWS and GovCloud configurations but not yet in a Wiz tenant. [Live results](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md)
-- [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a free web application firewall module for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
-- [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): map AWS attack techniques to detections and controls, and FedRAMP requirements to cloud services. Packaged as Claude Code skills.
+- [**prowler-aws-template**](https://github.com/DustyStudy/prowler-aws-template): scans a whole AWS organization every week from GitHub Actions, with no stored AWS keys. [Live results](https://github.com/DustyStudy/prowler-aws-template/blob/main/docs/PROOF.md)
+- [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a free web application firewall for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
+- [**wiz-cloud-config-rules**](https://github.com/DustyStudy/wiz-cloud-config-rules): custom Wiz rules, tested against real AWS and GovCloud configurations but not yet in a Wiz tenant. [Live results](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md)
+- [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): Claude Code skills that map AWS attacks to detections and controls, and FedRAMP requirements to cloud services.
 
 ## AI engineering
 
-- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): a Python library on PyPI that limits what a prompt-injected agent can do and measures how well that works. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP and LiteLLM. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
-- [**issue-factory**](https://github.com/DustyStudy/issue-factory): a multi-agent pipeline that turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
-- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): combines fixed rules with an LLM review to rate each pull request and set how many approvals it needs. The LLM can raise the rating but never lower it.
+- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and measures how well that works. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP and LiteLLM. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
+- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets how many approvals it needs. By default, the LLM can raise the rating but never lower it.
+- [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
 
-Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open.
-
-## Threat-informed hardening
-
-The [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added and the tests I ran.
+Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open, and the [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added.
 
 ## Skills
 
