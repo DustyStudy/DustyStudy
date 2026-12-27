@@ -28,7 +28,7 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 
 ## AI engineering
 
-- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and measures how well that works. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP and LiteLLM. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
+- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do, keeps a tamper-evident log, and measures how well that works. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results) · [Changelog](https://github.com/DustyStudy/ai-agent-security-toolkit/blob/main/CHANGELOG.md)
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets how many approvals it needs. By default, the LLM can raise the rating but never lower it.
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
