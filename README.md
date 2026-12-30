@@ -1,6 +1,6 @@
 # Dustin Arrington
 
-**Open-source tools that lock down AWS and keep AI agents under control.** Free, MIT-licensed and tested.
+**Open-source tools that lock down AWS and keep AI agents under control.** MIT-licensed and tested.
 
 I'm a Cloud Engineer focused on cloud security and AI engineering. I build security controls for AWS, including GovCloud, and build, test and secure LLM agent tooling.
 
