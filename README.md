@@ -34,7 +34,7 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets its required approvals. By default, the LLM can only raise the rating.
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person merges it.
 
-Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open, and the [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added.
+Live AWS tests ran in my own organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open, and the [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added.
 
 ## Skills
 
