@@ -29,8 +29,8 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 ## AI engineering
 
 - [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and keeps a tamper-evident log. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
-- [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
-- [**mcp-authz-tester**](https://github.com/DustyStudy/mcp-authz-tester): proves whether an MCP server refuses the users and tokens it should, from CI. [Lab results](https://github.com/DustyStudy/mcp-authz-tester#tested-with)
+- [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents running risky AWS and Terraform commands or writing secrets.
+- [**mcp-authz-tester**](https://github.com/DustyStudy/mcp-authz-tester): tests whether an MCP server refuses the users and tokens it should. [Lab results](https://github.com/DustyStudy/mcp-authz-tester#tested-with)
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets its required approvals. By default, the LLM can only raise the rating.
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person merges it.
 
@@ -38,9 +38,9 @@ Live tests ran in my own AWS organizations, not in production. The [engineering 
 
 ## Skills
 
-- **Cloud and infrastructure as code:** AWS, GovCloud, Terraform, GitHub Actions (OIDC)
+- **Cloud and IaC:** AWS, GovCloud, Terraform, GitHub Actions (OIDC)
 - **Security:** Security Hub, GuardDuty, AWS Config, IAM Access Analyzer, Prowler, Wiz, OPA/Rego, Checkov, Trivy, Gitleaks, MITRE ATT&CK
-- **AI:** LLM agents, evaluation, Claude API, MCP, LiteLLM, Amazon Bedrock, prompt injection defense, OWASP Top 10 for LLM Applications
+- **AI:** LLM agents, evaluation, Claude API, MCP, LiteLLM, Amazon Bedrock, prompt injection defense, OWASP LLM Top 10
 - **Languages:** Python, HCL, Rego, PowerShell, Bash
 - **Compliance:** NIST 800-53 Rev5, FedRAMP Rev5 and 20x, SOC 2, ISO 27001:2022
 
