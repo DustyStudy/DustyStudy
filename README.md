@@ -8,7 +8,7 @@ I'm a Cloud Engineer focused on cloud security and AI engineering. I build secur
 
 ## Try one now
 
-Attack a simulated AI agent and watch the toolkit block it. No API key needed:
+Attack a simulated AI agent and watch the toolkit block it. No API key:
 
 ```bash
 pip install "ai-agent-security-toolkit[fuzz]"
