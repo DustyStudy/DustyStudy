@@ -1,6 +1,6 @@
 # Dustin Arrington
 
-**Open-source tools that lock down AWS and keep AI agents under control.** Free, MIT-licensed and tested.
+**Open-source tools that lock down AWS and keep AI agents under control.** MIT-licensed and tested.
 
 I'm a Cloud Engineer focused on cloud security and AI engineering. I build security controls for AWS, including GovCloud, and build, test and secure LLM agent tooling.
 
@@ -22,13 +22,13 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 - [**fedramp-terraform-library**](https://github.com/DustyStudy/fedramp-terraform-library): hardened AWS modules mapped to NIST 800-53 and FedRAMP, all deployed and tested in GovCloud. [Live results](https://github.com/DustyStudy/fedramp-terraform-library/blob/main/docs/LIVE-PROOF.md)
 - [**grc-evidence-automation**](https://github.com/DustyStudy/grc-evidence-automation): collects tamper-evident audit evidence for SOC 2, ISO 27001, NIST 800-53 and FedRAMP 20x. [Live results](https://github.com/DustyStudy/grc-evidence-automation/blob/main/docs/live-deployment-verification.md)
 - [**prowler-aws-template**](https://github.com/DustyStudy/prowler-aws-template): scans a whole AWS organization every week from GitHub Actions, with no stored AWS keys. [Live results](https://github.com/DustyStudy/prowler-aws-template/blob/main/docs/PROOF.md)
-- [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a free web application firewall for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
+- [**cs-iis-bouncer**](https://github.com/DustyStudy/cs-iis-bouncer): a web application firewall for IIS that blocks exploits using CrowdSec rules. [Test results](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results)
 - [**wiz-cloud-config-rules**](https://github.com/DustyStudy/wiz-cloud-config-rules): custom Wiz rules, tested against real AWS and GovCloud configurations but not yet in a Wiz tenant. [Live results](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md)
 - [**cloud-security-skills**](https://github.com/DustyStudy/cloud-security-skills) and [**fedramp-cloud-compliance-skill**](https://github.com/DustyStudy/fedramp-cloud-compliance-skill): Claude Code skills that map AWS attacks to detections and controls, and FedRAMP requirements to cloud services.
 
 ## AI engineering
 
-- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do, keeps a tamper-evident log, and measures the result. I attack it myself and fix what gets through. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results) · [Changelog](https://github.com/DustyStudy/ai-agent-security-toolkit/blob/main/CHANGELOG.md)
+- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and keeps a tamper-evident log. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets how many approvals it needs. By default, the LLM can raise the rating but never lower it.
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
