@@ -30,8 +30,9 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 
 - [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and keeps a tamper-evident log. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents from running risky AWS and Terraform commands or writing secrets to files.
-- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets how many approvals it needs. By default, the LLM can raise the rating but never lower it.
-- [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person reviews and merges it.
+- [**mcp-authz-tester**](https://github.com/DustyStudy/mcp-authz-tester): proves whether an MCP server refuses the users and tokens it should, from CI. [Lab results](https://github.com/DustyStudy/mcp-authz-tester#tested-with)
+- [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets its required approvals. By default, the LLM can only raise the rating.
+- [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person merges it.
 
 Live tests ran in my own AWS organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open, and the [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added.
 
