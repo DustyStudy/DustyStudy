@@ -15,6 +15,14 @@ pip install "ai-agent-security-toolkit[fuzz]"
 agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,prompt_leak --quiet
 ```
 
+## Threat response
+
+When a new attack is reported, I map it to MITRE ATT&CK, check my tools for gaps and add a control. The [full log](THREAT-RESPONSE.md) gives the evidence and limits for each one.
+
+- **Stolen AWS credentials used to read production secrets** (AntiFox-linked intrusions): a [detector](https://github.com/DustyStudy/fedramp-terraform-library/pull/93) for bursts of denied calls followed by a secret read, tested live in AWS and GovCloud.
+- **Exploited Windows IIS flaw** (CVE-2026-105519): a ["Patch now" workflow](https://github.com/DustyStudy/aws-remediation-orchestrator/pull/71) that patched Windows servers in two test accounts.
+- **Backdoored LiteLLM package stealing AWS role credentials**: an [organization policy](https://github.com/DustyStudy/aws-org-guardrails/pull/29) that keeps bridge-networked containers from reaching them.
+
 ## Cloud security
 
 - [**aws-org-guardrails**](https://github.com/DustyStudy/aws-org-guardrails): Terraform guardrails for a whole AWS organization, including Bedrock and SageMaker. [Live results](https://github.com/DustyStudy/aws-org-guardrails/blob/main/docs/PROOF.md)
@@ -34,7 +42,7 @@ agentsec fuzz --target builtin:guarded --categories tool_misuse,exfiltration,pro
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets its required approvals. By default, the LLM can only raise the rating.
 - [**issue-factory**](https://github.com/DustyStudy/issue-factory): turns a labeled GitHub issue into a tested pull request. By default, a person merges it.
 
-Live AWS tests ran in my own organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open, and the [threat response log](THREAT-RESPONSE.md) maps recent AWS attack techniques to the controls I added.
+Live AWS tests ran in my own organizations, not in production. The [engineering notes](ENGINEERING.md) list what each run covered and what is still open.
 
 ## Skills
 
