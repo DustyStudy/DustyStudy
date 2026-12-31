@@ -64,7 +64,7 @@ independent second operator, is still to record.
 
 ## Verification summary
 
-Each live result applies only to the revision it ran on. All runs except the IIS module's, which use GitHub's Windows runners, used my own AWS organizations: the commercial one, plus a GovCloud (US) test organization for the FedRAMP Terraform library, the organization guardrails, the evidence collector, the Wiz rules and the remediation orchestrator. None covers production use.
+Each live result applies only to the revision it ran on. The IIS module's runs use GitHub's Windows runners, and the MCP tester's server lab runs in Docker. All other runs used my own AWS organizations: the commercial one, plus a GovCloud (US) test organization for the FedRAMP Terraform library, the organization guardrails, the evidence collector, the Wiz rules and the remediation orchestrator. None covers production use.
 
 | System | Latest run and release | What it showed | Still open |
 |---|---|---|---|
@@ -75,6 +75,7 @@ Each live result applies only to the revision it ran on. All runs except the IIS
 | [Wiz rules](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/GOVCLOUD-LIVE-TEST.md) | GovCloud (v0.4.0) and [commercial](https://github.com/DustyStudy/wiz-cloud-config-rules/blob/main/docs/COMMERCIAL-LIVE-TEST.md) (v0.4.1), 2026-12-07 | All 23 rules matched the expected result on live resources: 17 in GovCloud (194 results on real configurations, 148 with a non-compliant stack), the other 6 in a commercial stack (74 results) | A real Wiz tenant |
 | [Prowler scan template](https://github.com/DustyStudy/prowler-aws-template/blob/main/docs/PROOF.md) | [v1.2.0](https://github.com/DustyStudy/prowler-aws-template/releases/tag/v1.2.0) (2026-12-02), commercial only | A four-account organization scanned from GitHub Actions through OIDC with no stored AWS keys and egress blocked; reports stored in S3 and emailed; a scan with triage passed on the v1.2.0 triage code | GovCloud; the post-quantum checks added on `main` since; access-log delivery; more than five accounts; a fresh setup from the setup guide |
 | [IIS web application firewall module](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/testing.md#live-test-results) | [v0.5.2](https://github.com/DustyStudy/cs-iis-bouncer/releases/tag/v0.5.2) (2026-12-26), on GitHub's Windows runners, not in AWS | Real IIS with CrowdSec and the OWASP Core Rule Set on Windows Server 2022 and 2025: 214 of 214 pass/fail checks on each; the same test must pass on a tag before it is released. The changes new in v0.5.2 are covered by unit and script tests | URL Rewrite and ARR; a remote AppSec; several worker processes under load; code signing; [listed limits](https://github.com/DustyStudy/cs-iis-bouncer/blob/main/docs/limits.md) |
+| [MCP Authorization Tester](https://github.com/DustyStudy/mcp-authz-tester#tested-with) | Docker lab (2026-12-31), on the security fixes merged after v0.4.0; AgentCore gateway (2026-12-30), before v0.3.0 | FastMCP, mcp-toolkit and trimrag gave the expected verdicts with tokens from Keycloak, including a server left without an audience check; on a live Amazon Bedrock AgentCore gateway, all six call-order results were as expected | Approval reuse on a live AgentCore gateway; identity providers other than Keycloak and Cognito |
 
 ## Live-run detail
 
