@@ -36,7 +36,7 @@ When a new attack is reported, I map it to MITRE ATT&CK, check my tools for gaps
 
 ## AI engineering
 
-- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and keeps a tamper-evident log. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results)
+- [**ai-agent-security-toolkit**](https://github.com/DustyStudy/ai-agent-security-toolkit): limits what a prompt-injected agent can do and keeps a tamper-evident log. In a test on one local model, 314 of 949 attacks succeeded with no defense and none with its scanner. Integrates with LangGraph, the OpenAI Agents SDK, Bedrock Agents, MCP, LiteLLM and Claude Code. [Evaluation results](https://github.com/DustyStudy/ai-agent-security-toolkit#measured-results) · [1.6.0 security release](https://github.com/DustyStudy/ai-agent-security-toolkit/releases/tag/v1.6.0)
 - [**claude-code-guardrails**](https://github.com/DustyStudy/claude-code-guardrails): helps stop AI coding agents running risky AWS and Terraform commands or writing secrets.
 - [**mcp-authz-tester**](https://github.com/DustyStudy/mcp-authz-tester): tests whether MCP servers refuse the tokens, users and calls they should. [Lab results](https://github.com/DustyStudy/mcp-authz-tester#tested-with)
 - [**pr-risk-gate**](https://github.com/DustyStudy/pr-risk-gate): rates every pull request and sets its required approvals. By default, the LLM can only raise the rating.
